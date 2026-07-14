@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browse Jobs – Campus Job Board</title>
+  <meta name="description" content="Browse hundreds of part-time campus job opportunities. Filter by department, skills, hours, salary and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="jobs.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo" id="nav-logo">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="8" fill="url(#lg1)"/>
+            <path d="M6 10l8-4 8 4-8 4-8-4z" fill="white" opacity="0.9"/>
+            <path d="M6 14l8 4 8-4" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.7"/>
+            <path d="M20 10v6" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="lg1" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#2563EB"/><stop offset="1" stop-color="#14B8A6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">Campus<span class="logo-accent">Jobs</span></span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="jobs.html"  class="nav-link active">Jobs</a></li>
+        <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="tracker.html" class="nav-link">Tracker</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#" class="btn-login" id="login-btn">Login</a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== PAGE HEADER ===== -->
+  <section class="page-header" id="page-header">
+    <div class="page-header-bg">
+      <div class="ph-blob ph-blob-1"></div>
+      <div class="ph-blob ph-blob-2"></div>
+    </div>
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        <span>Browse Jobs</span>
+      </div>
+      <h1 class="page-title">Browse <span class="gradient-text">Campus Jobs</span></h1>
+      <p class="page-subtitle">Explore part-time opportunities across 40+ departments — filtered for your schedule and skills.</p>
+      <div class="header-stats">
+        <div class="hstat"><span class="hstat-num">120</span> Active Jobs</div>
+        <div class="hstat-divider"></div>
+        <div class="hstat"><span class="hstat-num">40+</span> Departments</div>
+        <div class="hstat-divider"></div>
+        <div class="hstat"><span class="hstat-num">$10–$20</span> / hr range</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MAIN LAYOUT ===== -->
+  <main class="jobs-layout" id="jobs-layout">
+    <div class="container layout-container">
+
+      <!-- ===== LEFT SIDEBAR ===== -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-inner">
+
+          <div class="sidebar-header">
+            <div class="sidebar-title-row">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+              <span>Filters</span>
+            </div>
+            <button class="clear-all-btn" id="clear-all">Clear All</button>
+          </div>
+
+          <!-- Active Filters -->
+          <div class="active-filters" id="active-filters" style="display:none;">
+            <div class="af-label">Active:</div>
+            <div class="af-tags" id="af-tags"></div>
+          </div>
+
+          <!-- ── Department ── -->
+          <div class="filter-group" id="fg-dept">
+            <button class="filter-group-toggle" data-target="dept-options">
+              <div class="fgt-left">
+                <div class="fgt-icon" style="background:linear-gradient(135deg,#2563EB,#3B82F6)">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                </div>
+                Department
+              </div>
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="filter-options open" id="dept-options">
+              <label class="filter-check" data-filter="dept" data-val="Computer Science">
+                <input type="checkbox" /> <span class="check-box"></span>
+                <span class="check-label">Computer Science</span>
+                <span class="check-count">18</span>
+              </label>
+              <label class="filter-check" data-filter="dept" data-val="Business & Marketing">
+                <input type="checkbox" /> <span class="check-box"></span>
+                <span class="check-label">Business & Marketing</span>
+                <span class="check-count">14</span>
+              </label>
+              <label class="filter-check" data-filter="dept" data-val="Library Services">
+                <input type="checkbox" /> <span class="check-box"></span>
+                <span class="check-label">Library Services</span>
+                <span class="check-count">8</span>
+              </label>
+              <label class="filter-check" data-filter="dept" data-val="Academic Support">
+                <input type="checkbox" /> <span class="check-box"></span>
+                <span class="check-label">Academic Support</span>
+                <span class="check-count">11</span>
+              </label>
+              <label class="filter-check" data-filter="dept" data-val="Student Affairs">
+                <input type="checkbox" /> <span class="check-box"></span>
+                <span class="check-label">Student Affairs</span>
+                <span class="check-count">9</span>
+              </label>
+              <label class="filter-check" data-filter="dept" data-val="Engineering">
+                <input type="checkbox" /> <span class="check-box"></span>
+                <span class="check-label">Engineering</span>
+                <span class="check-count">15</span>
+              </label>
+              <label class="filter-check" data-filter="dept" data-val="Health & Wellness">
+                <input type="checkbox" /> <span class="check-box"></span>
+                <span class="check-label">Health & Wellness</span>
+                <span class="check-count">7</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- ── Skills ── -->
+          <div class="filter-group" id="fg-skills">
+            <button class="filter-group-toggle" data-target="skills-options">
+              <div class="fgt-left">
+                <div class="fgt-icon" style="background:linear-gradient(135deg,#14B8A6,#06B6D4)">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                Skills
+              </div>
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="filter-options open" id="skills-options">
+              <div class="skills-search-wrap">
+                <input type="text" class="skills-search" id="skills-search" placeholder="Search skills…" />
+              </div>
+              <label class="filter-check" data-filter="skill" data-val="Python">
+                <input type="checkbox" /> <span class="check-box"></span>
+                <span class="check-label">Python</span>
+                <span class="check-count">22</span>
+              </label>
+              <label class="filter-check" data-filter="skill" data-val="JavaScript">
+                <input type="checkbox" /> <span class="check-box"></span>
+                <span class="check-label">JavaScript</span>
+                <span class="check-count">19</span>
+              </label>
+              <label class="filter-check" data-filter="skill" data-val="Data Analysis">
+                <input type="checkbox" /> <span class="check-box"></span>
+                <span class="check-label">Data Analysis</span>
+                <span class="check-count">16</span>
+              </label>
+              <label class="filter-check" data-filter="skill" data-val="Communication">
+                <input type="checkbox" /> <span class="check-box"></span>
+                <span class="check-label">Communication</span>
+                <span class="check-count">30</span>
+              </label>
+              <label class="filter-check" data-filter="skill" data-val="Research">
+                <input type="checkbox" /> <span class="check-box"></span>
+                <span class="check-label">Research</span>
+                <span class="check-count">21</span>
+              </label>
+              <label class="filter-check" data-filter="skill" data-val="Social Media">
+                <input type="checkbox" /> <span class="check-box"></span>
+                <span class="check-label">Social Media</span>
+                <span class="check-count">12</span>
+              </label>
+              <label class="filter-check" data-filter="skill" data-val="Design">
+                <input type="checkbox" /> <span class="check-box"></span>
+                <span class="check-label">Design</span>
+                <span class="check-count">10</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- ── Available Hours ── -->
+          <div class="filter-group" id="fg-hours">
+            <button class="filter-group-toggle" data-target="hours-options">
+              <div class="fgt-left">
+                <div class="fgt-icon" style="background:linear-gradient(135deg,#F59E0B,#FBBF24)">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                Available Hours
+              </div>
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="filter-options open" id="hours-options">
+              <div class="range-display">
+                <span class="range-label">Hours per week:</span>
+                <span class="range-val" id="hours-val">1 – 25 hrs</span>
+              </div>
+              <div class="dual-range-wrap">
+                <input type="range" class="dual-range" id="hours-min" min="1" max="25" value="1" />
+                <input type="range" class="dual-range" id="hours-max" min="1" max="25" value="25" />
+                <div class="range-track">
+                  <div class="range-fill" id="hours-fill"></div>
+                </div>
+              </div>
+              <div class="range-labels"><span>1 hr</span><span>25 hrs</span></div>
+            </div>
+          </div>
+
+          <!-- ── Job Type ── -->
+          <div class="filter-group" id="fg-type">
+            <button class="filter-group-toggle" data-target="type-options">
+              <div class="fgt-left">
+                <div class="fgt-icon" style="background:linear-gradient(135deg,#8B5CF6,#A78BFA)">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+                </div>
+                Job Type
+              </div>
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="filter-options open" id="type-options">
+              <label class="filter-radio" data-filter="type" data-val="">
+                <input type="radio" name="jobtype" checked/> <span class="radio-box"></span>
+                <span class="check-label">All Types</span>
+              </label>
+              <label class="filter-radio" data-filter="type" data-val="Part-time">
+                <input type="radio" name="jobtype"/> <span class="radio-box"></span>
+                <span class="check-label">Part-time</span>
+                <span class="check-count">68</span>
+              </label>
+              <label class="filter-radio" data-filter="type" data-val="Flexible">
+                <input type="radio" name="jobtype"/> <span class="radio-box"></span>
+                <span class="check-label">Flexible Hours</span>
+                <span class="check-count">34</span>
+              </label>
+              <label class="filter-radio" data-filter="type" data-val="Internship">
+                <input type="radio" name="jobtype"/> <span class="radio-box"></span>
+                <span class="check-label">Internship</span>
+                <span class="check-count">18</span>
+              </label>
+              <label class="filter-radio" data-filter="type" data-val="Work-Study">
+                <input type="radio" name="jobtype"/> <span class="radio-box"></span>
+                <span class="check-label">Work-Study</span>
+                <span class="check-count">12</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- ── Salary Range ── -->
+          <div class="filter-group" id="fg-salary">
+            <button class="filter-group-toggle" data-target="salary-options">
+              <div class="fgt-left">
+                <div class="fgt-icon" style="background:linear-gradient(135deg,#10B981,#34D399)">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+                Salary Range
+              </div>
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="filter-options open" id="salary-options">
+              <div class="range-display">
+                <span class="range-label">Per hour:</span>
+                <span class="range-val" id="salary-val">$8 – $22</span>
+              </div>
+              <div class="dual-range-wrap">
+                <input type="range" class="dual-range" id="salary-min" min="8" max="22" value="8" />
+                <input type="range" class="dual-range" id="salary-max" min="8" max="22" value="22" />
+                <div class="range-track">
+                  <div class="range-fill" id="salary-fill"></div>
+                </div>
+              </div>
+              <div class="range-labels"><span>$8/hr</span><span>$22/hr</span></div>
+              <div class="salary-presets">
+                <button class="preset-btn" data-min="8"  data-max="12">$8–12</button>
+                <button class="preset-btn" data-min="12" data-max="16">$12–16</button>
+                <button class="preset-btn" data-min="16" data-max="22">$16–22</button>
+              </div>
+            </div>
+          </div>
+
+          <button class="apply-filters-btn" id="apply-filters">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            Apply Filters
+          </button>
+        </div>
+      </aside>
+
+      <!-- ===== MAIN CONTENT ===== -->
+      <section class="main-content" id="main-content">
+
+        <!-- Search + Sort Bar -->
+        <div class="top-bar" id="top-bar">
+          <div class="search-wrap">
+            <div class="search-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            </div>
+            <input type="text" class="search-input" id="search-input" placeholder="Search by job title, skill, or department…" />
+            <button class="search-clear" id="search-clear" style="display:none;" aria-label="Clear search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+
+          <div class="topbar-right">
+            <div class="results-count" id="results-count">
+              Showing <strong id="count-num">12</strong> jobs
+            </div>
+
+            <div class="view-toggle">
+              <button class="view-btn active" id="view-grid" aria-label="Grid view">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+              </button>
+              <button class="view-btn" id="view-list" aria-label="List view">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              </button>
+            </div>
+
+            <div class="sort-wrap">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="9" y1="18" x2="15" y2="18"/></svg>
+              <select class="sort-select" id="sort-select">
+                <option value="recent">Most Recent</option>
+                <option value="salary-high">Salary: High → Low</option>
+                <option value="salary-low">Salary: Low → High</option>
+                <option value="hours-low">Hours: Fewest First</option>
+                <option value="hours-high">Hours: Most First</option>
+                <option value="alpha">A → Z</option>
+              </select>
+            </div>
+
+            <!-- Mobile filter toggle -->
+            <button class="mobile-filter-btn" id="mobile-filter-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+              Filters
+              <span class="filter-badge" id="filter-badge" style="display:none">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Jobs Grid -->
+        <div class="jobs-grid" id="jobs-grid">
+
+          <!-- Card 13 (CSE Web Dev) -->
+          <article class="job-card" data-dept="Computer Science" data-type="Part-time" data-hours="15" data-salary="16" data-skills="JavaScript,React,HTML/CSS" id="jc-13">
+            <div class="new-chip" style="background:linear-gradient(135deg,#2563EB,#14B8A6)">🔥 Top Choice</div>
+            <div class="jc-top">
+              <div class="jc-dept-logo" style="background:linear-gradient(135deg,#2563EB,#14B8A6)">CS</div>
+              <div class="jc-badges">
+                <span class="badge-open">● Open</span>
+                <span class="badge-type">Part-time</span>
+              </div>
+              <button class="bookmark-btn" data-id="13" aria-label="Bookmark job">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </div>
+            <div class="jc-body">
+              <h2 class="jc-title">Web Development Assistant</h2>
+              <div class="jc-dept-name">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                Computer Science Department
+              </div>
+              <div class="jc-meta">
+                <div class="jc-meta-item">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  15 hrs / week
+                </div>
+                <div class="jc-meta-item salary">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  $16 / hour
+                </div>
+              </div>
+              <div class="jc-skills">
+                <span class="skill-chip">JavaScript</span>
+                <span class="skill-chip">React</span>
+                <span class="skill-chip">HTML/CSS</span>
+              </div>
+            </div>
+            <div class="jc-footer">
+              <span class="jc-posted">Posted today</span>
+              <a href="#" class="btn-apply-card" id="apply-jc-13">Apply Now</a>
+            </div>
+          </article>
+
+          <!-- Card 14 (CSE Software Eng) -->
+          <article class="job-card" data-dept="Computer Science" data-type="Flexible" data-hours="12" data-salary="18" data-skills="Python,Software Engineering,Git" id="jc-14">
+            <div class="new-chip" style="background:linear-gradient(135deg,#8B5CF6,#EC4899)">🆕 New</div>
+            <div class="jc-top">
+              <div class="jc-dept-logo" style="background:linear-gradient(135deg,#2563EB,#3B82F6)">CS</div>
+              <div class="jc-badges">
+                <span class="badge-open">● Open</span>
+                <span class="badge-type">Flexible</span>
+              </div>
+              <button class="bookmark-btn" data-id="14" aria-label="Bookmark job">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </div>
+            <div class="jc-body">
+              <h2 class="jc-title">Software Engineering Aide</h2>
+              <div class="jc-dept-name">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                Computer Science Department
+              </div>
+              <div class="jc-meta">
+                <div class="jc-meta-item">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  12 hrs / week
+                </div>
+                <div class="jc-meta-item salary">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  $18 / hour
+                </div>
+              </div>
+              <div class="jc-skills">
+                <span class="skill-chip">Python</span>
+                <span class="skill-chip">Software Engineering</span>
+                <span class="skill-chip">Git</span>
+              </div>
+            </div>
+            <div class="jc-footer">
+              <span class="jc-posted">Posted yesterday</span>
+              <a href="#" class="btn-apply-card" id="apply-jc-14">Apply Now</a>
+            </div>
+          </article>
+
+          <!-- Card 15 (CSE Database Admin) -->
+          <article class="job-card" data-dept="Computer Science" data-type="Work-Study" data-hours="10" data-salary="15" data-skills="SQL,Data Analysis,Database" id="jc-15">
+            <div class="jc-top">
+              <div class="jc-dept-logo" style="background:linear-gradient(135deg,#2563EB,#8B5CF6)">CS</div>
+              <div class="jc-badges">
+                <span class="badge-open">● Open</span>
+                <span class="badge-type">Work-Study</span>
+              </div>
+              <button class="bookmark-btn" data-id="15" aria-label="Bookmark job">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </div>
+            <div class="jc-body">
+              <h2 class="jc-title">Database Administrator Aide</h2>
+              <div class="jc-dept-name">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                Computer Science Department
+              </div>
+              <div class="jc-meta">
+                <div class="jc-meta-item">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  10 hrs / week
+                </div>
+                <div class="jc-meta-item salary">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  $15 / hour
+                </div>
+              </div>
+              <div class="jc-skills">
+                <span class="skill-chip">SQL</span>
+                <span class="skill-chip">Data Analysis</span>
+                <span class="skill-chip">Database</span>
+              </div>
+            </div>
+            <div class="jc-footer">
+              <span class="jc-posted">Posted 2 days ago</span>
+              <a href="#" class="btn-apply-card" id="apply-jc-15">Apply Now</a>
+            </div>
+          </article>
+
+          <!-- Card 16 (CSE AI/ML) -->
+          <article class="job-card" data-dept="Engineering" data-type="Part-time" data-hours="20" data-salary="20" data-skills="Python,Machine Learning,TensorFlow" id="jc-16">
+            <div class="new-chip" style="background:linear-gradient(135deg,#F59E0B,#FBBF24)">⭐ Hot Offer</div>
+            <div class="jc-top">
+              <div class="jc-dept-logo" style="background:linear-gradient(135deg,#EF4444,#F87171)">EN</div>
+              <div class="jc-badges">
+                <span class="badge-open">● Open</span>
+                <span class="badge-type">Part-time</span>
+              </div>
+              <button class="bookmark-btn" data-id="16" aria-label="Bookmark job">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </div>
+            <div class="jc-body">
+              <h2 class="jc-title">AI/ML Lab Assistant</h2>
+              <div class="jc-dept-name">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                Engineering Department
+              </div>
+              <div class="jc-meta">
+                <div class="jc-meta-item">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  20 hrs / week
+                </div>
+                <div class="jc-meta-item salary">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  $20 / hour
+                </div>
+              </div>
+              <div class="jc-skills">
+                <span class="skill-chip">Python</span>
+                <span class="skill-chip">Machine Learning</span>
+                <span class="skill-chip">TensorFlow</span>
+              </div>
+            </div>
+            <div class="jc-footer">
+              <span class="jc-posted">Posted 3 days ago</span>
+              <a href="#" class="btn-apply-card" id="apply-jc-16">Apply Now</a>
+            </div>
+          </article>
+
+          <!-- Card 1 -->
+          <article class="job-card" data-dept="Computer Science" data-type="Part-time" data-hours="15" data-salary="14" data-skills="Python,ML,Research" id="jc-1">
+            <div class="jc-top">
+              <div class="jc-dept-logo" style="background:linear-gradient(135deg,#2563EB,#3B82F6)">CS</div>
+              <div class="jc-badges">
+                <span class="badge-open">● Open</span>
+                <span class="badge-type">Part-time</span>
+              </div>
+              <button class="bookmark-btn" data-id="1" aria-label="Bookmark job" title="Save for later">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </div>
+            <div class="jc-body">
+              <h2 class="jc-title">Research Assistant</h2>
+              <div class="jc-dept-name">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                Computer Science Department
+              </div>
+              <div class="jc-meta">
+                <div class="jc-meta-item">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  15 hrs / week
+                </div>
+                <div class="jc-meta-item salary">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  $14 / hour
+                </div>
+              </div>
+              <div class="jc-skills">
+                <span class="skill-chip">Python</span>
+                <span class="skill-chip">ML</span>
+                <span class="skill-chip">Research</span>
+              </div>
+            </div>
+            <div class="jc-footer">
+              <span class="jc-posted">Posted 2 days ago</span>
+              <a href="#" class="btn-apply-card" id="apply-jc-1">Apply Now</a>
+            </div>
+          </article>
+
+          <!-- Card 2 – Featured -->
+          <article class="job-card featured" data-dept="Business & Marketing" data-type="Part-time" data-hours="20" data-salary="12" data-skills="Social Media,Design,Communication" id="jc-2">
+            <div class="featured-chip">⭐ Featured</div>
+            <div class="jc-top">
+              <div class="jc-dept-logo" style="background:linear-gradient(135deg,#14B8A6,#06B6D4)">MK</div>
+              <div class="jc-badges">
+                <span class="badge-open">● Open</span>
+                <span class="badge-type">Part-time</span>
+              </div>
+              <button class="bookmark-btn" data-id="2" aria-label="Bookmark job">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </div>
+            <div class="jc-body">
+              <h2 class="jc-title">Marketing Intern</h2>
+              <div class="jc-dept-name">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                Business &amp; Marketing Dept
+              </div>
+              <div class="jc-meta">
+                <div class="jc-meta-item">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  20 hrs / week
+                </div>
+                <div class="jc-meta-item salary">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  $12 / hour
+                </div>
+              </div>
+              <div class="jc-skills">
+                <span class="skill-chip">Social Media</span>
+                <span class="skill-chip">Design</span>
+                <span class="skill-chip">Communication</span>
+              </div>
+            </div>
+            <div class="jc-footer">
+              <span class="jc-posted">Posted today</span>
+              <a href="#" class="btn-apply-card teal" id="apply-jc-2">Apply Now</a>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="job-card" data-dept="Library Services" data-type="Flexible" data-hours="10" data-salary="11" data-skills="Communication,Organization" id="jc-3">
+            <div class="jc-top">
+              <div class="jc-dept-logo" style="background:linear-gradient(135deg,#F59E0B,#FBBF24)">LB</div>
+              <div class="jc-badges">
+                <span class="badge-open">● Open</span>
+                <span class="badge-type">Flexible</span>
+              </div>
+              <button class="bookmark-btn" data-id="3" aria-label="Bookmark job">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </div>
+            <div class="jc-body">
+              <h2 class="jc-title">Library Assistant</h2>
+              <div class="jc-dept-name">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                University Library Services
+              </div>
+              <div class="jc-meta">
+                <div class="jc-meta-item">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  10 hrs / week
+                </div>
+                <div class="jc-meta-item salary">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  $11 / hour
+                </div>
+              </div>
+              <div class="jc-skills">
+                <span class="skill-chip">Communication</span>
+                <span class="skill-chip">Organization</span>
+              </div>
+            </div>
+            <div class="jc-footer">
+              <span class="jc-posted">Posted 5 days ago</span>
+              <a href="#" class="btn-apply-card" id="apply-jc-3">Apply Now</a>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="job-card" data-dept="Academic Support" data-type="Part-time" data-hours="12" data-salary="13" data-skills="Mathematics,Teaching,Communication" id="jc-4">
+            <div class="jc-top">
+              <div class="jc-dept-logo" style="background:linear-gradient(135deg,#8B5CF6,#A78BFA)">ED</div>
+              <div class="jc-badges">
+                <span class="badge-open">● Open</span>
+                <span class="badge-type">Part-time</span>
+              </div>
+              <button class="bookmark-btn" data-id="4" aria-label="Bookmark job">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </div>
+            <div class="jc-body">
+              <h2 class="jc-title">Peer Tutor – Math</h2>
+              <div class="jc-dept-name">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                Academic Support Center
+              </div>
+              <div class="jc-meta">
+                <div class="jc-meta-item">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  12 hrs / week
+                </div>
+                <div class="jc-meta-item salary">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  $13 / hour
+                </div>
+              </div>
+              <div class="jc-skills">
+                <span class="skill-chip">Mathematics</span>
+                <span class="skill-chip">Teaching</span>
+                <span class="skill-chip">Communication</span>
+              </div>
+            </div>
+            <div class="jc-footer">
+              <span class="jc-posted">Posted 1 week ago</span>
+              <a href="#" class="btn-apply-card" id="apply-jc-4">Apply Now</a>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="job-card" data-dept="Engineering" data-type="Work-Study" data-hours="18" data-salary="16" data-skills="JavaScript,Python,Data Analysis" id="jc-5">
+            <div class="jc-top">
+              <div class="jc-dept-logo" style="background:linear-gradient(135deg,#EF4444,#F87171)">EN</div>
+              <div class="jc-badges">
+                <span class="badge-open">● Open</span>
+                <span class="badge-type">Work-Study</span>
+              </div>
+              <button class="bookmark-btn" data-id="5" aria-label="Bookmark job">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </div>
+            <div class="jc-body">
+              <h2 class="jc-title">Lab Tech Assistant</h2>
+              <div class="jc-dept-name">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                Engineering Department
+              </div>
+              <div class="jc-meta">
+                <div class="jc-meta-item">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  18 hrs / week
+                </div>
+                <div class="jc-meta-item salary">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  $16 / hour
+                </div>
+              </div>
+              <div class="jc-skills">
+                <span class="skill-chip">JavaScript</span>
+                <span class="skill-chip">Python</span>
+                <span class="skill-chip">Data Analysis</span>
+              </div>
+            </div>
+            <div class="jc-footer">
+              <span class="jc-posted">Posted 3 days ago</span>
+              <a href="#" class="btn-apply-card" id="apply-jc-5">Apply Now</a>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="job-card" data-dept="Student Affairs" data-type="Part-time" data-hours="8" data-salary="10" data-skills="Communication,Event Planning" id="jc-6">
+            <div class="jc-top">
+              <div class="jc-dept-logo" style="background:linear-gradient(135deg,#10B981,#34D399)">SA</div>
+              <div class="jc-badges">
+                <span class="badge-open">● Open</span>
+                <span class="badge-type">Part-time</span>
+              </div>
+              <button class="bookmark-btn" data-id="6" aria-label="Bookmark job">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </div>
+            <div class="jc-body">
+              <h2 class="jc-title">Events Coordinator</h2>
+              <div class="jc-dept-name">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                Student Affairs Office
+              </div>
+              <div class="jc-meta">
+                <div class="jc-meta-item">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  8 hrs / week
+                </div>
+                <div class="jc-meta-item salary">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  $10 / hour
+                </div>
+              </div>
+              <div class="jc-skills">
+                <span class="skill-chip">Communication</span>
+                <span class="skill-chip">Event Planning</span>
+              </div>
+            </div>
+            <div class="jc-footer">
+              <span class="jc-posted">Posted 4 days ago</span>
+              <a href="#" class="btn-apply-card" id="apply-jc-6">Apply Now</a>
+            </div>
+          </article>
+
+          <!-- Card 7 -->
+          <article class="job-card" data-dept="Computer Science" data-type="Internship" data-hours="20" data-salary="18" data-skills="JavaScript,Research,Data Analysis" id="jc-7">
+            <div class="new-chip">🆕 New</div>
+            <div class="jc-top">
+              <div class="jc-dept-logo" style="background:linear-gradient(135deg,#2563EB,#14B8A6)">IT</div>
+              <div class="jc-badges">
+                <span class="badge-open">● Open</span>
+                <span class="badge-type">Internship</span>
+              </div>
+              <button class="bookmark-btn" data-id="7" aria-label="Bookmark job">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </div>
+            <div class="jc-body">
+              <h2 class="jc-title">IT Help Desk Intern</h2>
+              <div class="jc-dept-name">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                Computer Science Department
+              </div>
+              <div class="jc-meta">
+                <div class="jc-meta-item">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  20 hrs / week
+                </div>
+                <div class="jc-meta-item salary">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  $18 / hour
+                </div>
+              </div>
+              <div class="jc-skills">
+                <span class="skill-chip">JavaScript</span>
+                <span class="skill-chip">Research</span>
+                <span class="skill-chip">Data Analysis</span>
+              </div>
+            </div>
+            <div class="jc-footer">
+              <span class="jc-posted">Posted today</span>
+              <a href="#" class="btn-apply-card" id="apply-jc-7">Apply Now</a>
+            </div>
+          </article>
+
+          <!-- Card 8 -->
+          <article class="job-card" data-dept="Health & Wellness" data-type="Part-time" data-hours="10" data-salary="12" data-skills="Communication,Research" id="jc-8">
+            <div class="jc-top">
+              <div class="jc-dept-logo" style="background:linear-gradient(135deg,#EC4899,#F472B6)">HW</div>
+              <div class="jc-badges">
+                <span class="badge-open">● Open</span>
+                <span class="badge-type">Part-time</span>
+              </div>
+              <button class="bookmark-btn" data-id="8" aria-label="Bookmark job">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </div>
+            <div class="jc-body">
+              <h2 class="jc-title">Wellness Program Aide</h2>
+              <div class="jc-dept-name">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                Health &amp; Wellness Center
+              </div>
+              <div class="jc-meta">
+                <div class="jc-meta-item">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  10 hrs / week
+                </div>
+                <div class="jc-meta-item salary">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  $12 / hour
+                </div>
+              </div>
+              <div class="jc-skills">
+                <span class="skill-chip">Communication</span>
+                <span class="skill-chip">Research</span>
+              </div>
+            </div>
+            <div class="jc-footer">
+              <span class="jc-posted">Posted 6 days ago</span>
+              <a href="#" class="btn-apply-card" id="apply-jc-8">Apply Now</a>
+            </div>
+          </article>
+
+          <!-- Card 9 -->
+          <article class="job-card" data-dept="Engineering" data-type="Part-time" data-hours="15" data-salary="17" data-skills="Python,Data Analysis,Research" id="jc-9">
+            <div class="jc-top">
+              <div class="jc-dept-logo" style="background:linear-gradient(135deg,#0EA5E9,#38BDF8)">DS</div>
+              <div class="jc-badges">
+                <span class="badge-open">● Open</span>
+                <span class="badge-type">Part-time</span>
+              </div>
+              <button class="bookmark-btn" data-id="9" aria-label="Bookmark job">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </div>
+            <div class="jc-body">
+              <h2 class="jc-title">Data Science Aide</h2>
+              <div class="jc-dept-name">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                Engineering Department
+              </div>
+              <div class="jc-meta">
+                <div class="jc-meta-item">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  15 hrs / week
+                </div>
+                <div class="jc-meta-item salary">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  $17 / hour
+                </div>
+              </div>
+              <div class="jc-skills">
+                <span class="skill-chip">Python</span>
+                <span class="skill-chip">Data Analysis</span>
+                <span class="skill-chip">Research</span>
+              </div>
+            </div>
+            <div class="jc-footer">
+              <span class="jc-posted">Posted 2 days ago</span>
+              <a href="#" class="btn-apply-card" id="apply-jc-9">Apply Now</a>
+            </div>
+          </article>
+
+          <!-- Card 10 -->
+          <article class="job-card" data-dept="Business & Marketing" data-type="Flexible" data-hours="12" data-salary="11" data-skills="Social Media,Communication,Design" id="jc-10">
+            <div class="jc-top">
+              <div class="jc-dept-logo" style="background:linear-gradient(135deg,#F59E0B,#EC4899)">CR</div>
+              <div class="jc-badges">
+                <span class="badge-open">● Open</span>
+                <span class="badge-type">Flexible</span>
+              </div>
+              <button class="bookmark-btn" data-id="10" aria-label="Bookmark job">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </div>
+            <div class="jc-body">
+              <h2 class="jc-title">Content Creator</h2>
+              <div class="jc-dept-name">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                Business &amp; Marketing Dept
+              </div>
+              <div class="jc-meta">
+                <div class="jc-meta-item">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  12 hrs / week
+                </div>
+                <div class="jc-meta-item salary">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  $11 / hour
+                </div>
+              </div>
+              <div class="jc-skills">
+                <span class="skill-chip">Social Media</span>
+                <span class="skill-chip">Communication</span>
+                <span class="skill-chip">Design</span>
+              </div>
+            </div>
+            <div class="jc-footer">
+              <span class="jc-posted">Posted 1 week ago</span>
+              <a href="#" class="btn-apply-card" id="apply-jc-10">Apply Now</a>
+            </div>
+          </article>
+
+          <!-- Card 11 -->
+          <article class="job-card" data-dept="Academic Support" data-type="Part-time" data-hours="8" data-salary="13" data-skills="Research,Communication" id="jc-11">
+            <div class="jc-top">
+              <div class="jc-dept-logo" style="background:linear-gradient(135deg,#7C3AED,#C084FC)">WR</div>
+              <div class="jc-badges">
+                <span class="badge-open">● Open</span>
+                <span class="badge-type">Part-time</span>
+              </div>
+              <button class="bookmark-btn" data-id="11" aria-label="Bookmark job">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </div>
+            <div class="jc-body">
+              <h2 class="jc-title">Writing Center Tutor</h2>
+              <div class="jc-dept-name">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                Academic Support Center
+              </div>
+              <div class="jc-meta">
+                <div class="jc-meta-item">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  8 hrs / week
+                </div>
+                <div class="jc-meta-item salary">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  $13 / hour
+                </div>
+              </div>
+              <div class="jc-skills">
+                <span class="skill-chip">Research</span>
+                <span class="skill-chip">Communication</span>
+              </div>
+            </div>
+            <div class="jc-footer">
+              <span class="jc-posted">Posted 3 days ago</span>
+              <a href="#" class="btn-apply-card" id="apply-jc-11">Apply Now</a>
+            </div>
+          </article>
+
+          <!-- Card 12 -->
+          <article class="job-card" data-dept="Engineering" data-type="Work-Study" data-hours="20" data-salary="20" data-skills="Python,JavaScript,Data Analysis" id="jc-12">
+            <div class="new-chip" style="background:linear-gradient(135deg,#F59E0B,#FBBF24)">💰 Top Pay</div>
+            <div class="jc-top">
+              <div class="jc-dept-logo" style="background:linear-gradient(135deg,#1D4ED8,#7C3AED)">AI</div>
+              <div class="jc-badges">
+                <span class="badge-open">● Open</span>
+                <span class="badge-type">Work-Study</span>
+              </div>
+              <button class="bookmark-btn" data-id="12" aria-label="Bookmark job">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </div>
+            <div class="jc-body">
+              <h2 class="jc-title">AI Research Intern</h2>
+              <div class="jc-dept-name">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                Engineering Department
+              </div>
+              <div class="jc-meta">
+                <div class="jc-meta-item">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  20 hrs / week
+                </div>
+                <div class="jc-meta-item salary">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  $20 / hour
+                </div>
+              </div>
+              <div class="jc-skills">
+                <span class="skill-chip">Python</span>
+                <span class="skill-chip">JavaScript</span>
+                <span class="skill-chip">Data Analysis</span>
+              </div>
+            </div>
+            <div class="jc-footer">
+              <span class="jc-posted">Posted today</span>
+              <a href="#" class="btn-apply-card" id="apply-jc-12">Apply Now</a>
+            </div>
+          </article>
+
+        </div><!-- /jobs-grid -->
+
+        <!-- No results state -->
+        <div class="no-results" id="no-results" style="display:none;">
+          <div class="nr-icon">🔍</div>
+          <h3>No jobs found</h3>
+          <p>Try adjusting your filters or search terms to find more opportunities.</p>
+          <button class="btn-reset" id="btn-reset">Reset All Filters</button>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination" id="pagination">
+          <button class="page-btn" id="prev-page" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button class="page-btn active" data-page="1">1</button>
+          <button class="page-btn" data-page="2">2</button>
+          <button class="page-btn" data-page="3">3</button>
+          <span class="page-dots">…</span>
+          <button class="page-btn" data-page="10">10</button>
+          <button class="page-btn" id="next-page">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+      </section><!-- /main-content -->
+    </div>
+  </main>
+
+  <!-- Mobile Filter Overlay -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo footer-logo">
+            <div class="logo-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <rect width="28" height="28" rx="8" fill="url(#lg2)"/>
+                <path d="M6 10l8-4 8 4-8 4-8-4z" fill="white" opacity="0.9"/>
+                <path d="M6 14l8 4 8-4" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.7"/>
+                <path d="M20 10v6" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="lg2" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#2563EB"/><stop offset="1" stop-color="#14B8A6"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <span class="logo-text">Campus<span class="logo-accent">Jobs</span></span>
+          </a>
+          <p class="footer-desc">Connecting ambitious students with meaningful campus work opportunities.</p>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="jobs.html" class="footer-link">Browse Jobs</a></li>
+            <li><a href="post-job.html" class="footer-link">Post a Job</a></li>
+            <li><a href="#" class="footer-link">Dashboard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-heading">Contact</h4>
+          <ul class="footer-links">
+            <li class="footer-contact-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <a href="mailto:support@campusjobs.edu" class="footer-link">support@campusjobs.edu</a>
+            </li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-heading">Privacy</h4>
+          <ul class="footer-links">
+            <li><a href="#" class="footer-link">Privacy Policy</a></li>
+            <li><a href="#" class="footer-link">Terms of Service</a></li>
+            <li><a href="#" class="footer-link">FERPA Compliance</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 CampusJobs. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="jobs.js"></script>
+</body>
+</html>
